@@ -1,0 +1,16 @@
+.page{
+    height: calc(100vh);
+    display: flex;
+    align-items: center;
+    margin-top: -85px;
+}
+
+.title{
+    margin-bottom: 35px;
+    display: block;
+}
+
+.buttons{
+    display: flex;
+    gap: 10px;
+}

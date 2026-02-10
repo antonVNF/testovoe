@@ -1,0 +1,131 @@
+
+:root {
+    --font-family: "Montserrat", sans-serif;
+    --second-family: "Helvetica", sans-serif;
+    --third-family: "Open Sans", sans-serif;
+
+    --primary: #ff685b;
+    --black: #000000;
+    --text: #252b42;
+    --text-gray: #737373;
+    --white: #fff;
+
+    --border: #e74040;;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-family), sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--text);
+}
+
+a {
+    color: var(--text-gray);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+@media (max-width: 768px) {
+
+}
+
+@media (max-width: 480px) {
+
+}
+
+button {
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    transition: all 0.2s;
+    background-color: var(--white);
+}
+
+.button {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    border-radius: 5px;
+    padding: 15px 40px;
+}
+
+.button-reverse {
+    background-color: var(--primary);
+    color: var(--white);
+    border-radius: 5px;
+    padding: 15px 40px;
+}
+
+input,
+textarea,
+select {
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+}
+
+input:disabled,
+textarea:disabled,
+select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: var(--white);
+}
+
+.container {
+    width: 100%;
+    max-width: 1086px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.title {
+    font-size: 58px;
+}
+
+@media (max-width: 1024px) {
+    .title {
+        font-size: 42px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 10px;
+    }
+    .title {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .title {
+        font-size: 28px;
+    }
+}
