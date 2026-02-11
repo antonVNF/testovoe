@@ -1,73 +1,111 @@
-# React + TypeScript + Vite
+# Тестовое задание Frontend Junior
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Веб-приложение на React с системой авторизации и личным кабинетом.
 
-Currently, two official plugins are available:
+## Технологии
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **React 18** — библиотека для UI
+- **TypeScript** — типизация
+- **React Router** — навигация
+- **Zustand** — управление состоянием
+- **CSS Modules** — стилизация
+- **Vite** — сборка проекта
 
-## React Compiler
+## Функциональность
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Реализовано:
 
-## Expanding the ESLint configuration
+- **Главная страница** с информационными блоками
+- **Авторизация через модальное окно**
+  - Валидация формы (минимум 8 символов для пароля)
+  - Хранение данных в localStorage
+  - Показ/скрытие пароля
+- **Личный кабинет**
+  - Отображение информации о пользователе
+  - Кнопка выхода
+  - Защита роута (доступен только авторизованным)
+- **Страница контактов**
+- **Адаптивная вёрстка** (desktop, tablet, mobile)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Структура проекта
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── assets/              # Изображения и иконки
+├── components/          # Переиспользуемые компоненты
+│   ├── Header/
+│   ├── Modal/
+│   └── PrivateRoute/
+├── modals/              # Модальные окна
+│   └── LoginModal/
+├── pages/               # Страницы приложения
+│   ├── home/
+│   ├── contacts/
+│   └── profile/
+├── store/               # Zustand stores
+│   ├── authStore.ts     # Авторизация
+│   └── modalStore.ts    # Состояние модалок
+├── hooks/               # Кастомные хуки
+├── constants/           # Константы и данные
+└── App.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+##  Тестовые учётные данные
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Для входа используйте любой из аккаунтов:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Логин | Пароль | Имя |
+|-------|--------|-----|
+| `johndoe` | `123456789` | John Doe |
+| `janedoe` | `987654321` | Jane Doe |
+
+##  Установка и запуск
+
+### Требования:
+- Node.js >= 18
+- pnpm
+
+### Шаги:
+
+1. **Клонировать репозиторий:**
+```bash
+git clone https://github.com/antonVNF/testovoe.git
+cd testovoe
 ```
+
+2. **Установить зависимости:**
+```bash
+npm install
+# или
+pnpm install
+```
+
+3. **Запустить dev-сервер:**
+```bash
+npm run dev
+# или
+pnpm dev
+```
+
+4. **Открыть в браузере:**
+```
+http://localhost:5173
+```
+
+## 📦 Сборка для продакшена
+
+```bash
+npm run build
+# или
+pnpm build
+```
+
+Готовые файлы появятся в папке `dist/`
+
+## 📝 Лицензия
+
+MIT
+
+## 👤 Автор
+
+[antonVNF](https://github.com/antonVNF)
