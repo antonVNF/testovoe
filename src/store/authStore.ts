@@ -1,27 +1,8 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import usersData from '../constants/data.json';
+import type {AuthState, UserWithPassword} from "../types";
 
-interface User {
-    login: string;
-    name: string;
-    email: string;
-}
-
-interface UserWithPassword extends User {
-    password: string;
-}
-
-interface AuthState {
-    user: User | null;
-    isAuthenticated: boolean;
-    isLoading: boolean;
-    error: string | null;
-
-    login: (credentials: { login: string; password: string }) => Promise<boolean>;
-    logout: () => void;
-    clearError: () => void;
-}
 
 const typedUsersData = usersData as UserWithPassword[];
 

@@ -1,4 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
 
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap');
 :root {
     --font-family: "Montserrat", sans-serif;
     --second-family: "Helvetica", sans-serif;
@@ -73,6 +75,9 @@ button {
     color: var(--primary);
     border-radius: 5px;
     padding: 15px 40px;
+    font-size: 14px;
+    height: 52px;
+    font-weight: 700;
 }
 
 .button-reverse {
@@ -80,6 +85,9 @@ button {
     color: var(--white);
     border-radius: 5px;
     padding: 15px 40px;
+    font-size: 14px;
+    height: 52px;
+    font-weight: 700;
 }
 
 input,

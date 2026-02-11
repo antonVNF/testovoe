@@ -1,16 +1,15 @@
 .title {
-    font-size: 58px;
     width: 727px;
     margin-bottom: 35px;
+}
+
+.button {
+    margin-left: 10px;
 }
 
 .title__wrapper {
     padding: 16px 0;
     margin: 80px 0;
-}
-
-.button {
-    margin-left: 10px;
 }
 
 .img__circle {
@@ -99,7 +98,15 @@
     .block {
         padding: 25px 30px;
     }
-
+    .button {
+        margin-left: 0;
+    }
+    .buttonContainer {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
     .img__circle {
         width: 60px;
         height: 60px;

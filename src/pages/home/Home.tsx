@@ -3,7 +3,7 @@ import classNames from "classnames";
 import {HOME_DATA} from "../../constants/home-data.ts";
 import {Link} from "react-router";
 import {useLoginModal} from "../../hooks/useLoginModal.ts";
-import {useAuthStore} from "../../store/loginData.ts";
+import {useAuthStore} from "../../store/authStore.ts";
 
 const HomePage = () => {
     const {open} = useLoginModal()
@@ -11,10 +11,10 @@ const HomePage = () => {
     return (<div>
         <div className={styles.title__wrapper}>
 
-            <h1 className={styles.title}>
+            <h1 className={classNames( styles.title, "title")}>
                 Место для получения медицинской помощи
             </h1>
-            <div>
+            <div className={styles.buttonContainer}>
                 {isAuthenticated ? <Link className={"button"} to={"/profile"}>Перейти в профиль</Link> :<button onClick={open} className={"button-reverse"}>Войти</button>}
                 <Link className={classNames("button", styles.button)} to={"/contacts"}>Контакты</Link>
             </div>

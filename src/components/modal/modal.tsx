@@ -1,14 +1,8 @@
 import React, { useEffect } from 'react';
 import styles from './Modal.module.css';
+import type {ModalProps} from "../../types";
 
-interface ModalProps {
-    isOpen: boolean;
-    onClose: () => void;
-    title?: string;
-    children: React.ReactNode;
-    width?: string;
-    closeOnOverlayClick?: boolean;
-}
+
 
 const Modal = ({
                                          isOpen,
@@ -59,6 +53,7 @@ const Modal = ({
                         className={styles.modalClose}
                         onClick={onClose}
                         aria-label="Закрыть"
+                        type="button"
                     >
                         ✕
                     </button>
